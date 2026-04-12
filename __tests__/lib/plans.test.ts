@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { getPlanSnapshot, pickLatencyRecommendation, pickStabilityRecommendation, pickValueRecommendation } from "../../lib/plans";
+import {
+  extractPlansJsonFromReadme,
+  getPlanSnapshot,
+  pickLatencyRecommendation,
+  pickStabilityRecommendation,
+  pickValueRecommendation,
+  readPlansFromReadmeContents,
+  syncReadmeContents,
+} from "../../lib/plans";
 import type { Plan } from "../../types/plan";
 
 function makePlan(overrides: Partial<Plan>): Plan {
@@ -77,5 +85,76 @@ describe("plan recommendation helpers", () => {
 
     expect(pickLatencyRecommendation([incompletePlan])).toBeNull();
     expect(pickStabilityRecommendation([incompletePlan])).toBeNull();
+  });
+
+  it("reads the structured plan dataset from the README data block", async () => {
+    const readmeContents = await import("node:fs/promises").then((fs) =>
+      fs.readFile("README.md", "utf8"),
+    );
+
+    const plans = readPlansFromReadmeContents(readmeContents);
+    const json = extractPlansJsonFromReadme(readmeContents);
+
+    expect(Array.isArray(plans)).toBe(true);
+    expect(plans).toHaveLength(6);
+    expect(json).toContain('"id": "zhipu-lite"');
+  });
+
+  it("regenerates managed README sections from the embedded dataset", () => {
+    const readmeFixture = `
+# Fixture
+
+<!-- plans:summary:start -->
+stale summary
+<!-- plans:summary:end -->
+
+<!-- plans:recommendations:start -->
+stale recommendations
+<!-- plans:recommendations:end -->
+
+<!-- plans:table:start -->
+stale table
+<!-- plans:table:end -->
+
+<!-- plans:details:start -->
+stale details
+<!-- plans:details:end -->
+
+<!-- plans:data:start -->
+\`\`\`json
+[
+  {
+    "id": "fixture-plan",
+    "vendor": "测试厂商",
+    "plan": "标准版",
+    "monthlyPriceCny": 88,
+    "monthlyRequests": 12000,
+    "models": ["Fixture-1"],
+    "purchaseUrl": "https://example.com",
+    "notes": "示例备注",
+    "updatedAt": "2026-04-12",
+    "quality": {
+      "latency": "low",
+      "stability": "stable",
+      "concurrency": "limited",
+      "security": "ok",
+      "score": 4.6,
+      "communityLinks": [],
+      "reviewedAt": "2026-04-12"
+    },
+    "freeTier": null
+  }
+]
+\`\`\`
+<!-- plans:data:end -->
+`;
+
+    const syncedReadme = syncReadmeContents(readmeFixture);
+
+    expect(syncedReadme).toContain("当前覆盖：`1` 家厂商");
+    expect(syncedReadme).toContain("`性价比推荐`：**测试厂商 标准版**");
+    expect(syncedReadme).toContain("| 测试厂商 | 标准版 | ¥88 | 12,000 次/月 | Fixture-1 |");
+    expect(syncedReadme).toContain("### 测试厂商 标准版");
+    expect(syncedReadme).not.toContain("stale summary");
   });
 });

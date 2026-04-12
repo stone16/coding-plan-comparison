@@ -1,8 +1,10 @@
 import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import plans from "../data/plans.json";
 import { PlanTable } from "./PlanTable";
+import { getPlanSnapshot } from "../lib/plans";
+
+const plans = getPlanSnapshot().plans;
 
 describe("PlanTable", () => {
   it("filters by vendor, budget, and latency", () => {

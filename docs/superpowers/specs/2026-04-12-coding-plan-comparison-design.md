@@ -3,6 +3,8 @@
 **Date**: 2026-04-12  
 **Status**: Approved  
 
+> Historical design snapshot. The current source of truth now lives in `README.md`, and the current maintenance workflow is documented in `development.md`.
+
 ---
 
 ## 1. Problem

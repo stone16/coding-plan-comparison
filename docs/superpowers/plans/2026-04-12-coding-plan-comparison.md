@@ -1,5 +1,7 @@
 # Coding Plan Comparison — Implementation Plan
 
+> Historical implementation plan. The current source of truth now lives in `README.md`, and the current maintenance workflow is documented in `development.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build a Next.js SSR comparison site for Chinese AI coding plans, with recommendation banner, filterable/sortable table, and quality indicators (latency, stability, concurrency, community links).

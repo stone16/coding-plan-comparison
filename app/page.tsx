@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="font-medium text-slate-50">Coding Plan Comparison</div>
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-slate-400">
             <span>SSR 首屏输出</span>
-            <span>本地 JSON 维护</span>
+            <span>README 单文件维护</span>
             <span>公开套餐页 + 社区反馈</span>
           </div>
         </nav>
@@ -40,8 +40,8 @@ export default function HomePage() {
                 国内 AI Coding Plan 全量对比
               </h1>
               <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                价格、请求量、延迟、稳定性、免费档与社区反馈全部放在一页里，首屏直接输出套餐主信息、
-                推荐结论和可展开的详情，不需要等待客户端再取数。
+                GitHub README、页面首屏和自动化流程共用同一份结构化套餐数据。价格、请求量、延迟、
+                稳定性、免费档与社区反馈全部直接落在结果页里，不需要等待客户端再取数。
               </p>
             </div>
             <div className="text-sm text-slate-400">
@@ -74,8 +74,8 @@ export default function HomePage() {
 
         <footer className="flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            数据来源：公开套餐页与开发者社区反馈，当前展示 {snapshot.vendorCount} 家厂商的
-            {snapshot.planCount} 个套餐。
+            数据来源：README 内嵌套餐清单、公开套餐页与开发者社区反馈，当前展示
+            {snapshot.vendorCount} 家厂商的 {snapshot.planCount} 个套餐。
           </p>
           <p>最近更新：{snapshot.lastUpdatedAt ?? "待更新"}</p>
         </footer>

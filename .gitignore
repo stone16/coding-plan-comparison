@@ -33,6 +33,4 @@ next-env.d.ts
 # superpowers brainstorming
 .superpowers/
 .harness/*/
-!.harness/retro/
-!.harness/retro/**
 !.harness/config.json
