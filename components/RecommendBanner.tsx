@@ -15,7 +15,7 @@ export function RecommendBanner({ items }: RecommendBannerProps) {
           id="recommend-banner-title"
           className="text-sm font-medium tracking-[0.18em] text-sky-300 uppercase"
         >
-          推荐 Banner
+          推荐结论
         </p>
       </div>
       {items.map((recommendation) => (

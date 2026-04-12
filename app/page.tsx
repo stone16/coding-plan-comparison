@@ -5,9 +5,9 @@ import { getPlanSnapshot } from "../lib/plans";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "2026 国内 AI Coding Plan 对比 | 智谱AI、MiniMax、方舟、百炼",
+    title: "2026 国内 AI Coding Plan 全量对比 | 智谱AI、MiniMax、方舟、百炼、Kimi",
     description:
-      "SSR 对比国内 AI Coding 套餐价格、请求量、延迟与稳定性，首屏直接输出可索引的套餐信息与推荐结论。",
+      "2026 国内 AI Coding Plan 全量对比，覆盖价格、请求量、延迟、稳定性、免费档与社区反馈，首屏 SSR 直接输出套餐信息与推荐结论。",
   };
 }
 
@@ -40,8 +40,8 @@ export default function HomePage() {
                 国内 AI Coding Plan 全量对比
               </h1>
               <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                价格、请求量、延迟、稳定性与社区反馈全部放在一页里，首屏直接输出套餐主信息与推荐结论，
-                不需要等待客户端再取数。
+                价格、请求量、延迟、稳定性、免费档与社区反馈全部放在一页里，首屏直接输出套餐主信息、
+                推荐结论和可展开的详情，不需要等待客户端再取数。
               </p>
             </div>
             <div className="text-sm text-slate-400">
