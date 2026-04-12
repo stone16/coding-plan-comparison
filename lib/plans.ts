@@ -131,10 +131,17 @@ export function pickStabilityRecommendation(plans: Plan[]): RecommendationCard |
 }
 
 export function buildPlanSnapshot(plans: Plan[]): PlanSnapshot {
+  const allDates = plans
+    .flatMap((plan) => [plan.updatedAt, plan.quality.reviewedAt])
+    .filter((value): value is string => Boolean(value))
+    .sort();
+
   return {
     plans,
     planCount: plans.length,
     vendorCount: new Set(plans.map((plan) => plan.vendor)).size,
+    modelCount: new Set(plans.flatMap((plan) => plan.models)).size,
+    lastUpdatedAt: allDates.at(-1) ?? null,
     recommendations: {
       value: pickValueRecommendation(plans),
       latency: pickLatencyRecommendation(plans),

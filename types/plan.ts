@@ -55,5 +55,7 @@ export interface PlanSnapshot {
   plans: Plan[];
   planCount: number;
   vendorCount: number;
+  modelCount: number;
+  lastUpdatedAt: string | null;
   recommendations: Record<RecommendationKind, RecommendationCard | null>;
 }

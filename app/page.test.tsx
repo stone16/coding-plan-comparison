@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 import HomePage from "./page";
 
 describe("HomePage", () => {
-  it("renders seeded stats and recommendation cards", () => {
+  it("renders the SSR landing page structure", () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole("heading", {
-        name: "国内 AI Coding Plan 对比体验正在加载基础能力",
+        name: "国内 AI Coding Plan 全量对比",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("数据种子已加载")).toBeInTheDocument();
+    expect(screen.getByText("最近复核 2026-04-11 · 当前收录 6 个套餐")).toBeInTheDocument();
     expect(screen.getByText("性价比推荐")).toBeInTheDocument();
-    expect(screen.getByText("低延迟首选")).toBeInTheDocument();
-    expect(screen.getByText("稳定性推荐")).toBeInTheDocument();
+    expect(screen.getByText("厂商")).toBeInTheDocument();
+    expect(screen.getByText(/数据来源：公开套餐页与开发者社区反馈/)).toBeInTheDocument();
   });
 });
