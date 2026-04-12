@@ -1,14 +1,6 @@
-const placeholderStats = [
-  { label: "计划来源", value: "待接入" },
-  { label: "更新策略", value: "手工维护" },
-  { label: "渲染模式", value: "SSR" },
-];
+import { getPlanSnapshot } from "../lib/plans";
 
 const placeholderSections = [
-  {
-    title: "推荐栏位",
-    description: "性价比、延迟、稳定性推荐位将在下一阶段接入真实数据。",
-  },
   {
     title: "对比表格",
     description: "表头结构和交互区域已预留，后续阶段会补齐筛选与展开详情。",
@@ -20,6 +12,17 @@ const placeholderSections = [
 ];
 
 export default function HomePage() {
+  const snapshot = getPlanSnapshot();
+  const stats = [
+    { label: "已接入套餐", value: `${snapshot.planCount}` },
+    { label: "覆盖厂商", value: `${snapshot.vendorCount}` },
+    { label: "渲染模式", value: "SSR" },
+  ];
+  const recommendationCards = Object.values(snapshot.recommendations).filter(
+    (recommendation): recommendation is NonNullable<typeof recommendation> =>
+      recommendation !== null,
+  );
+
   return (
     <main className="min-h-screen">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-8 sm:px-10 lg:px-12">
@@ -33,17 +36,17 @@ export default function HomePage() {
                 国内 AI Coding Plan 对比体验正在加载基础能力
               </h1>
               <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                当前页面是 MVP 的工程基线，占位展示已经接入 App Router、Tailwind、TypeScript
-                与测试命令，后续阶段将替换为完整的 SSR 对比体验。
+                当前页面已经接入本地 JSON 数据与服务端推荐逻辑，首屏会展示已录入的套餐数量与
+                三张推荐卡片，后续阶段将继续补齐完整的对比表格与交互能力。
               </p>
             </div>
             <div className="rounded-lg border border-sky-400/20 bg-sky-400/10 px-4 py-3 text-sm text-sky-100">
-              基线状态已就绪
+              数据种子已加载
             </div>
           </div>
 
           <dl className="grid gap-3 sm:grid-cols-3">
-            {placeholderStats.map((item) => (
+            {stats.map((item) => (
               <div
                 key={item.label}
                 className="rounded-lg border border-white/10 bg-slate-950/70 px-4 py-4"
@@ -54,6 +57,28 @@ export default function HomePage() {
             ))}
           </dl>
         </header>
+
+        <section className="grid gap-4 lg:grid-cols-3">
+          {recommendationCards.map((recommendation) => (
+            <article
+              key={recommendation.planId}
+              className="rounded-lg border border-sky-400/20 bg-slate-950/70 p-5"
+            >
+              <div className="mb-4 inline-flex rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-medium tracking-[0.16em] text-sky-200 uppercase">
+                {recommendation.title}
+              </div>
+              <h2 className="text-lg font-semibold text-slate-50">
+                {recommendation.vendor} {recommendation.plan}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-300">
+                {recommendation.reason}
+              </p>
+              <p className="mt-4 text-sm font-medium text-sky-200">
+                {recommendation.metric}
+              </p>
+            </article>
+          ))}
+        </section>
 
         <section className="grid gap-4 lg:grid-cols-3">
           {placeholderSections.map((section) => (
