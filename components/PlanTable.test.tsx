@@ -43,4 +43,35 @@ describe("PlanTable", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("已显示 0 / 6 个套餐。")).toBeInTheDocument();
   });
+
+  it("expands and collapses a row with accessible state", () => {
+    render(<PlanTable plans={plans} />);
+
+    const expandButton = screen.getByRole("button", {
+      name: "展开 智谱AI Lite 详情",
+    });
+
+    expect(expandButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(expandButton);
+
+    const collapseButton = screen.getByRole("button", {
+      name: "收起 智谱AI Lite 详情",
+    });
+
+    expect(collapseButton).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("开发者社区反馈")).toBeInTheDocument();
+    expect(screen.getByText("注册即送体验额度，无需信用卡。")).toBeInTheDocument();
+    expect(
+      screen.getByText("轻量接入档，适合日常脚本和低并发场景。"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("2026-04-10")).toBeInTheDocument();
+
+    fireEvent.click(collapseButton);
+
+    expect(
+      screen.getByRole("button", { name: "展开 智谱AI Lite 详情" }),
+    ).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("开发者社区反馈")).not.toBeInTheDocument();
+  });
 });

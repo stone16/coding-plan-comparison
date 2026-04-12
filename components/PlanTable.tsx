@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import type { LatencyBand, Plan } from "../types/plan";
 
 interface PlanTableProps {
@@ -73,6 +73,7 @@ export function PlanTable({ plans }: PlanTableProps) {
   const [latencyFilter, setLatencyFilter] = useState<LatencyFilter>("all");
   const [maxBudget, setMaxBudget] = useState("");
   const [sortOption, setSortOption] = useState<SortOption>("score-desc");
+  const [expandedPlanId, setExpandedPlanId] = useState<string | null>(null);
 
   const vendors = useMemo(
     () => Array.from(new Set(plans.map((plan) => plan.vendor))).sort((left, right) => left.localeCompare(right, "zh-CN")),
@@ -106,6 +107,16 @@ export function PlanTable({ plans }: PlanTableProps) {
 
     return sortPlans(filteredPlans, sortOption);
   }, [latencyFilter, maxBudget, plans, sortOption, vendorFilter]);
+
+  useEffect(() => {
+    if (expandedPlanId && !visiblePlans.some((plan) => plan.id === expandedPlanId)) {
+      setExpandedPlanId(null);
+    }
+  }, [expandedPlanId, visiblePlans]);
+
+  function togglePlanExpansion(planId: string) {
+    setExpandedPlanId((current) => (current === planId ? null : planId));
+  }
 
   return (
     <section
@@ -239,6 +250,16 @@ export function PlanTable({ plans }: PlanTableProps) {
                       <div className="mt-1 text-[11px] text-slate-400 sm:text-xs">
                         {plan.models[0]}
                       </div>
+                      <button
+                        type="button"
+                        aria-controls={`${plan.id}-detail`}
+                        aria-expanded={expandedPlanId === plan.id}
+                        aria-label={`${expandedPlanId === plan.id ? "收起" : "展开"} ${plan.vendor} ${plan.plan} 详情`}
+                        className="mt-2 inline-flex rounded-md border border-sky-400/30 px-2.5 py-1 text-[11px] font-medium text-sky-200 transition hover:border-sky-300 hover:text-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-400/40 sm:text-xs"
+                        onClick={() => togglePlanExpansion(plan.id)}
+                      >
+                        {expandedPlanId === plan.id ? "收起详情" : "展开详情"}
+                      </button>
                     </td>
                     <td className="bg-white/5 px-3 py-3">
                       {priceFormatter.format(plan.monthlyPriceCny)}
@@ -252,6 +273,84 @@ export function PlanTable({ plans }: PlanTableProps) {
                       <span className="break-words">{formatQuality(plan)}</span>
                     </td>
                   </tr>
+                  {expandedPlanId === plan.id ? (
+                    <tr>
+                      <td colSpan={5} className="px-0 pb-1 pt-0">
+                        <div
+                          id={`${plan.id}-detail`}
+                          role="region"
+                          aria-label={`${plan.vendor} ${plan.plan} 详情`}
+                          className="rounded-lg border border-sky-400/15 bg-sky-400/[0.04] px-4 py-4 text-sm text-slate-300 sm:px-5"
+                        >
+                          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                            <div className="min-w-0 space-y-2">
+                              <h3 className="text-xs font-medium tracking-[0.16em] text-slate-400 uppercase">
+                                社区链接
+                              </h3>
+                              {plan.quality.communityLinks.length > 0 ? (
+                                <ul className="space-y-2">
+                                  {plan.quality.communityLinks.map((link) => (
+                                    <li key={link.url} className="min-w-0">
+                                      <a
+                                        className="break-all text-sky-200 underline decoration-sky-400/40 underline-offset-4"
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                      >
+                                        {link.title}
+                                      </a>
+                                      <div className="mt-1 text-xs text-slate-500">
+                                        {link.source}
+                                      </div>
+                                    </li>
+                                  ))}
+                                </ul>
+                              ) : (
+                                <p className="text-sm text-slate-400">
+                                  当前没有收录社区链接。
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="min-w-0 space-y-2">
+                              <h3 className="text-xs font-medium tracking-[0.16em] text-slate-400 uppercase">
+                                免费档
+                              </h3>
+                              {plan.freeTier?.available ? (
+                                <div className="space-y-1.5">
+                                  <p>{formatRequests(plan.freeTier.requests)}</p>
+                                  <p className="break-words text-slate-400">
+                                    模型：{plan.freeTier.models.join(" / ")}
+                                  </p>
+                                  <p className="break-words text-slate-300">
+                                    {plan.freeTier.note}
+                                  </p>
+                                </div>
+                              ) : (
+                                <p className="text-sm text-slate-400">
+                                  当前未提供免费档。
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="min-w-0 space-y-2">
+                              <h3 className="text-xs font-medium tracking-[0.16em] text-slate-400 uppercase">
+                                原始备注
+                              </h3>
+                              <p className="break-words">{plan.notes}</p>
+                            </div>
+
+                            <div className="min-w-0 space-y-2">
+                              <h3 className="text-xs font-medium tracking-[0.16em] text-slate-400 uppercase">
+                                复核日期
+                              </h3>
+                              <p>{plan.quality.reviewedAt ?? "待补充"}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ) : null}
                 </Fragment>
               ))
             )}
